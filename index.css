@@ -1,0 +1,167 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, red, white);
+    min-height:100vh;
+    color:#111;
+}
+
+/* MENU */
+
+header{
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:red;
+}
+
+nav{
+    margin-left:200px;
+    flex:1;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:100px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    max-width:800px;
+    margin:auto;
+}
+
+.historia{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.historia h2{
+    color:red;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+/* AGENDA */
+
+.agenda{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.agenda h2{
+    color:red;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+form{
+    display:grid;
+    gap:20px;
+}
+
+input,
+button{
+    padding:15px;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+}
+
+input{
+    border:2px solid #ccc;
+}
+
+button{
+    background:red;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:black;
+}
+
+/* CITAS */
+
+.lista-citas{
+    margin-top:30px;
+}
+
+.cita{
+    background:#f4f4f4;
+    padding:20px;
+    margin-bottom:15px;
+    border-left:8px solid red;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cita button{
+    background:black;
+    padding:10px 15px;
+}
+
+.cita button:hover{
+    background:red;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    font-weight:bold;
+}

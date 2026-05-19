@@ -1,0 +1,66 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, red, white);
+    min-height:100vh;
+    color:#111;
+}
+
+nav{
+    margin-left:200px;
+    flex:1;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:100px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:red;
+}
+
+header{
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+.servicio{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.servicio h2{
+    color:red;
+    margin-bottom:20px;
+    font-size:35px;
+}

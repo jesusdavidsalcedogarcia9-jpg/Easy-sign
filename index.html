@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <link rel="stylesheet" href="Barber Tech.css">
+    <title>Easy Style</title>
+
+</head>
+
+<body>
+<header>
+
+    <div class="logo">Easy Style</div>
+
+<nav>
+     <ul>
+       <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="servicio.html">Servicios</a></li>
+       <li><a href="galeria.html">Galeria</a></li>
+     </ul>
+   </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Ayudamos a Barberías Pequeñas</h1>
+
+    <p>
+        BarberTech ayuda a barberías pequeñas a organizar citas,
+        guardar clientes y enviar recordatorios automáticos por WhatsApp.
+    </p>
+
+</section>
+
+<section class="historia">
+
+    <h2>Nuestra Historia</h2>
+
+    <p>
+        BarberTech nació para ayudar a las barberías pequeñas
+        a modernizar sus negocios usando tecnología sencilla.
+        Con nuestra plataforma las barberías pueden organizar citas,
+        evitar pérdidas de clientes y mejorar la atención.
+    </p>
+</section>
+
+<section class="agenda">
+
+    <h2>Agenda Automática</h2>
+
+    <form id="formulario">
+
+        <input type="text" id="nombre" placeholder="Nombre del cliente" required>
+
+        <input type="number" id="telefono" placeholder="Número de WhatsApp" required>
+
+        <input type="datetime-local" id="fecha" required>
+
+        <button type="submit">
+            Agendar Cita
+        </button>
+
+    </form>
+
+    <div id="listaCitas" class="lista-citas"></div>
+
+</section>
+
+<footer>
+    © 2026 BarberTech
+</footer>
+
+<script>
+
+const formulario = document.getElementById("formulario");
+
+const listaCitas = document.getElementById("listaCitas");
+
+let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+mostrarCitas();
+
+formulario.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+
+    const telefono = document.getElementById("telefono").value;
+
+    const fecha = document.getElementById("fecha").value;
+
+    const cita = {
+
+        id: Date.now(),
+
+        nombre,
+
+        telefono,
+
+        fecha
+    };
+
+    citas.push(cita);
+
+    guardarDatos();
+
+    mostrarCitas();
+
+    enviarRecordatorio(cita);
+
+    formulario.reset();
+
+});
+
+function mostrarCitas(){
+
+    listaCitas.innerHTML = "";
+
+    citas.forEach(cita => {
+
+        const div = document.createElement("div");
+
+        div.classList.add("cita");
+
+        div.innerHTML = `
+
+        <div>
+
+            <h3>${cita.nombre}</h3>
+
+            <p>📞 ${cita.telefono}</p>
+
+            <p>📅 ${cita.fecha}</p>
+
+        </div>
+
+        <button onclick="cancelarCita(${cita.id})">
+
+            Cancelar
+
+        </button>
+
+        `;
+
+        listaCitas.appendChild(div);
+
+    });
+
+}
+
+function cancelarCita(id){
+
+    citas = citas.filter(cita => cita.id !== id);
+
+    guardarDatos();
+
+    mostrarCitas();
+
+    alert("La cita fue cancelada");
+
+}
+
+function guardarDatos(){
+
+    localStorage.setItem("citas", JSON.stringify(citas));
+
+}
+
+function enviarRecordatorio(cita){
+
+    const fechaCita = new Date(cita.fecha).getTime();
+
+    const ahora = new Date().getTime();
+
+    const tiempoRestante = fechaCita - ahora;
+
+    const diezMinutos = tiempoRestante - (10 * 60 * 1000);
+
+    const veinteMinutos = tiempoRestante - (20 * 60 * 1000);
+
+    if(diezMinutos > 0){
+
+        setTimeout(() => {
+
+            const mensaje = `Hola ${cita.nombre}, tu cita es en 10 minutos`;
+
+            const whatsapp = `https://wa.me/${cita.telefono}?text=${encodeURIComponent(mensaje)}`;
+
+            window.open(whatsapp);
+
+        }, diezMinutos);
+
+    }
+
+    if(veinteMinutos > 0){
+
+        setTimeout(() => {
+
+            const mensaje = `Hola ${cita.nombre}, tu cita es en 20 minutos`;
+
+            const whatsapp = `https://wa.me/${cita.telefono}?text=${encodeURIComponent(mensaje)}`;
+
+            window.open(whatsapp);
+
+        }, veinteMinutos);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
